@@ -1,0 +1,8 @@
+{
+  "name": "shopnest-lab",
+  "version": "1.0.0",
+  "description": "Intentionally vulnerable Express shop for Ethical Hacking practice (localhost only)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "dependencies": { "express": "^4.19.2" }
+}

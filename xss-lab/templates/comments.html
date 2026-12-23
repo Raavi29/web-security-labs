@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>Stored XSS — comments</h2>
+<form method="post" action="/comments">
+  <textarea name="comment" rows="3" placeholder="leave a comment..."></textarea>
+  <button>Post</button>
+</form>
+<div class="card">
+  <h3>Comments</h3>
+  {% for c in comments %}<p>{{ c|safe }}</p>{% else %}<p><i>No comments yet.</i></p>{% endfor %}
+</div>
+{% endblock %}

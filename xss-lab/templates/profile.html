@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>CSRF — profile</h2>
+<p>Current email: <b>{{ email }}</b></p>
+<form method="post" action="/profile">
+  <input name="email" value="{{ email }}">
+  <button>Change email</button>
+</form>
+<p><small>There is no anti-CSRF token on this POST. Open <code>csrf.html</code> in another tab
+while this page is "logged in" and watch the email change by itself.</small></p>
+{% endblock %}
