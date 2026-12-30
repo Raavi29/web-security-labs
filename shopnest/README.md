@@ -1,7 +1,7 @@
 # ShopNest (intentionally vulnerable — localhost only)
 
-A tiny Express shop for practising Ethical Hacking tasks 25–27. Deliberately
-insecure. Never deploy it or expose it past 127.0.0.1.
+A tiny Express shop for practising access control and business logic attacks.
+Deliberately insecure. Never deploy it or expose it past 127.0.0.1.
 
 ## Run
 ```
@@ -10,10 +10,10 @@ npm start      # http://127.0.0.1:3000
 ```
 
 ## What to try (use Burp Repeater or curl)
-- **Broken access control (25):** `GET /admin` with no login lets you in.
-- **IDOR (26):** `GET /orders/1` is yours; `GET /orders/2` is someone else's.
-- **Negative quantity (27):** `POST /cart {"productId":1,"quantity":-5}` → negative total.
-- **Coupon reuse (27):** `POST /checkout {"productId":1,"quantity":1,"coupons":["SAVE10","SAVE10",...]}` → price collapses.
+- **Broken access control:** `GET /admin` with no login lets you in.
+- **IDOR:** `GET /orders/1` is yours; `GET /orders/2` is someone else's.
+- **Negative quantity:** `POST /cart {"productId":1,"quantity":-5}` → negative total.
+- **Coupon reuse:** `POST /checkout {"productId":1,"quantity":1,"coupons":["SAVE10","SAVE10",...]}` → price collapses.
 
 ## How each would be fixed
 - Access control: check the session role before serving `/admin`.

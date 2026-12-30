@@ -1,6 +1,6 @@
 # xss-lab (intentionally vulnerable — localhost only)
 
-A tiny Flask app for practising the Ethical Hacking web tasks (19–22). It is
+A tiny Flask app for practising XSS, CSRF and file inclusion. It is
 deliberately insecure. Never deploy it or expose it past 127.0.0.1.
 
 ## Run
