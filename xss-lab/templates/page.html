@@ -1,7 +1,0 @@
-{% extends "base.html" %}
-{% block body %}
-<h2>LFI — page viewer (name = {{ name }})</h2>
-<pre class="card">{{ body }}</pre>
-<p><small>The <code>name</code> parameter is joined to a path with no checks, so
-<code>?name=../../../../etc/passwd</code> escapes the folder.</small></p>
-{% endblock %}

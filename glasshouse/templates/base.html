@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Glasshouse{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='glasshouse.css') }}">
+</head>
+<body class="build-{{ build }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="ribbon" role="note">
+    {% if build == 'breakable' %}
+      Breakable build. Runs on your own computer only. Holes are left in on purpose.
+    {% else %}
+      Fixed build. The same shop with every hole repaired.
+    {% endif %}
+  </div>
+  <header class="top">
+    <a class="wordmark" href="{{ url_for('home') }}">Glasshouse<span>plant shop</span></a>
+    <nav>
+      <a href="{{ url_for('guides') }}">Care guides</a>
+      <a href="{{ url_for('basket') }}">Basket{% if basket_count %} ({{ basket_count }}){% endif %}</a>
+      {% if user %}
+        <a href="{{ url_for('account') }}">{{ user.name }}</a>
+        <form method="post" action="{{ url_for('logout') }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="linkish">Log out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+      {% endif %}
+    </nav>
+  </header>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<ul class="flash">{% for m in messages %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% endwith %}
+  <main id="main">{% block body %}{% endblock %}</main>
+  <footer class="foot">
+    <p>A teaching shop. The plants, people and orders are made up.</p>
+  </footer>
+</body>
+</html>

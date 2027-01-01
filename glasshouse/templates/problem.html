@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ error.code }} · Glasshouse{% endblock %}
+{% block body %}
+<section class="narrow problem">
+  <p class="kicker">{{ error.code }}</p>
+  <h1>{{ error.name }}</h1>
+  <p>{{ error.description }}</p>
+  <a class="linkish" href="{{ url_for('home') }}">Back to the shop</a>
+</section>
+{% endblock %}

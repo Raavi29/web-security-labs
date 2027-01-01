@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Basket · Glasshouse{% endblock %}
+{% block body %}
+<h1>Your basket</h1>
+{% if lines %}
+<table class="basket">
+  <thead><tr><th>Plant</th><th>Quantity</th><th>Price</th><th>Line</th></tr></thead>
+  <tbody>
+    {% for line in lines %}
+    <tr>
+      <td>{{ line.name }}</td><td>{{ line.quantity }}</td>
+      <td>{{ line.price | rupees }}</td>
+      <td>{{ (line.price * line.quantity) | rupees }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot><tr><th colspan="3">Total</th><td>{{ total | rupees }}</td></tr></tfoot>
+</table>
+<form method="post" action="{{ url_for('checkout') }}" class="checkout">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label for="address">Delivery address</label>
+  <textarea id="address" name="address" rows="2" required></textarea>
+  <label for="coupons">Coupon code <small>(try MONSOON10)</small></label>
+  <input id="coupons" name="coupons" placeholder="MONSOON10">
+  <label for="gift_card">Gift card <small>(try FERN-500)</small></label>
+  <input id="gift_card" name="gift_card" placeholder="FERN-500">
+  <button type="submit">Place order</button>
+</form>
+<form method="post" action="{{ url_for('empty_basket') }}" class="inline">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button type="submit" class="linkish">Empty basket</button>
+</form>
+{% else %}
+<p class="empty">Your basket is empty. <a href="{{ url_for('home') }}">Find a plant.</a></p>
+{% endif %}
+{% endblock %}

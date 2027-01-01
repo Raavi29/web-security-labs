@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Care guides · Glasshouse{% endblock %}
+{% block body %}
+<section class="guides">
+  <h1>Care guides</h1>
+  <nav class="guide-list">
+    {% for n in names %}
+      <a href="{{ url_for('guides', name=n) }}" {% if n == name %}aria-current="page"{% endif %}>{{ n }}</a>
+    {% endfor %}
+  </nav>
+  <pre class="guide-body">{{ text }}</pre>
+</section>
+{% endblock %}

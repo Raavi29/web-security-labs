@@ -1,9 +1,6 @@
 __pycache__/
 *.pyc
+instance/
 .venv/
-venv/
-.env
 .pytest_cache/
-.DS_Store
-node_modules/
-pages/
+.ruff_cache/

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <p class="kicker">Indoor plants, grown in Dehradun</p>
+  <h1>Plants that put up with<br>being owned by a person.</h1>
+  <p class="lede">Hard to kill, easy to live with. Every plant comes with a note on
+    how much light and water it actually needs.</p>
+</section>
+<form class="search" method="get" action="{{ url_for('home') }}" role="search">
+  <label for="q">Search plants</label>
+  <input id="q" name="q" value="{{ text }}" placeholder="monstera, aloe, fern…" autocomplete="off">
+  <button type="submit">Search</button>
+</form>
+{% if text %}<p class="result-note">Results for “{{ shown }}”.</p>{% endif %}
+<ul class="grid">
+  {% for p in products %}
+  <li class="card">
+    <a href="{{ url_for('product', product_id=p['id']) }}">
+      <span class="leaf" aria-hidden="true"></span>
+      <h2>{{ p['name'] }}</h2>
+      <p class="latin">{{ p['latin'] }}</p>
+      <p class="price">{{ p['price'] | rupees }}</p>
+      <p class="stock">{{ 'In stock' if p['stock'] else 'Sold out' }}</p>
+    </a>
+  </li>
+  {% else %}
+  <li class="empty">No plant matches that. Try a shorter word.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

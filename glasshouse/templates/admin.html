@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin · Glasshouse{% endblock %}
+{% block body %}
+<section>
+  <h1>Admin</h1>
+  <h2>People</h2>
+  <table class="basket">
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+    <tbody>{% for p in people %}
+      <tr><td>{{ p['id'] }}</td><td>{{ p['name'] }}</td><td>{{ p['email'] }}</td><td>{{ p['role'] }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  <h2>All orders</h2>
+  <table class="basket">
+    <thead><tr><th>ID</th><th>Summary</th><th>Total</th></tr></thead>
+    <tbody>{% for o in orders %}
+      <tr><td>{{ o['id'] }}</td><td>{{ o['summary'] }}</td><td>{{ o['total'] | rupees }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+</section>
+{% endblock %}

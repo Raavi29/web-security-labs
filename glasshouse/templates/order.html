@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order['id'] }} · Glasshouse{% endblock %}
+{% block body %}
+<section class="order-done">
+  <p class="kicker">Order placed</p>
+  <h1>Order #{{ order['id'] }}</h1>
+  <p>{{ order['summary'] }}</p>
+  <p class="price big">{{ order['total'] | rupees }}</p>
+  <p class="about">Going to: {{ order['address'] }}</p>
+  <a class="linkish" href="{{ url_for('account') }}">Back to your account</a>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+services:
+  glasshouse:
+    build: .
+    ports:
+      - "5002:5002"
+    volumes:
+      - glasshouse-instance:/app/instance
+volumes:
+  glasshouse-instance:
