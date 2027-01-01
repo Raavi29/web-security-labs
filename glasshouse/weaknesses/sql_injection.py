@@ -3,11 +3,10 @@
 
 def breakable(db, text):
     # The quote in `o'brien` ends the string early, and the rest runs as SQL.
-    query = (
+    return db.execute(
         "SELECT id, name, latin, price, stock FROM products "
         f"WHERE name LIKE '%{text}%' ORDER BY id"
-    )
-    return db.execute(query).fetchall()  # noqa: S608 (the flaw shown here)
+    ).fetchall()
 
 
 def fixed(db, text):
